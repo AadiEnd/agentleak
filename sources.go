@@ -31,6 +31,7 @@ var movedBy = map[string]string{
 	"~/.claude/":      "CLAUDE_CONFIG_DIR",
 	"~/.codex/":       "CODEX_HOME",
 	"~/.copilot/":     "COPILOT_HOME",
+	"~/.grok/":        "GROK_HOME",
 	"~/.local/share/": "XDG_DATA_HOME",
 }
 
