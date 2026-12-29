@@ -128,6 +128,8 @@ Rotate them, then close the session and run "agentleak fix".
 
 `--path DIR` adds another file or folder to `scan`, `fix` and `serve`, for example a project's `.aider.chat.history.md`. Repeat it for more.
 
+`--wsl` makes `scan`, `fix`, `serve` and `sources` also start and check stopped WSL distributions. See [WSL](#wsl).
+
 Exit status: `0` nothing found or everything redacted, `1` secrets are still on disk (including when some files could not be read, or when `fix` skipped a file), `2` error (including a missing `--path`, or unreadable files when no secrets were found).
 
 ## What it checks
@@ -154,6 +156,18 @@ The agents' own login files (`auth.json`, `.credentials.json`, `oauth_creds.json
 **Line wraps.** `scan` also finds a fixed-prefix token split by one line wrap: a real LF or CRLF between two lines, or a JSON-escaped `\n` inside one line. A token that already matches is not joined to the next word. A wrapped token is redacted as one span, and a JSON line stays valid. Removing a real newline inside a token reduces the physical line count by one.
 
 **Accuracy.** Rules favour precision. Placeholders such as `your-key-here`, `example`, `xxxx` and `<token>` are ignored, and a key glued to other text doesn't match. On the author's 318 MB of real logs, every other string that looked like a key prefix (base64 image data containing `AKIA`, documentation placeholders, the rules' own source) was left alone.
+
+## WSL
+
+On Windows, agentleak also checks the agents' folders in your WSL distributions, in `/root` and every folder in `/home`. The report shows where a file is, for example `Ubuntu-24.04:~/.claude/history.jsonl`. Without WSL, nothing changes.
+
+- Only running distributions are scanned. The report names the stopped ones; `--wsl` starts and scans them too.
+- Each distribution gets 60 seconds, including its start. After that the report says the scan is incomplete. Reading WSL files from Windows is slow, so run agentleak inside the distribution if you have thousands of logs.
+- `fix` doesn't redact files in WSL, because replacing them from Windows would change their Linux owner and permissions. Run `agentleak fix` inside the distribution.
+- Windows reads the files as the distribution's default user. The report names the home folders that user can't open.
+- Windows can't follow Linux links. If an agent's folder is one, it is reported as a folder that could not be read.
+- Chat databases are read without their newest chats while the agent has them in a `-wal` file. The database is then reported as not fully read.
+- `CLAUDE_CONFIG_DIR` and `CODEX_HOME` set inside WSL are not seen from Windows. Use `--path`, or run agentleak inside the distribution.
 
 ## Safety
 
