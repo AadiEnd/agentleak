@@ -160,7 +160,7 @@ agentleak scan --baseline report.json      # exit code 1 only for new secrets
 | Gemini CLI | `~/.gemini/tmp` |
 | Grok CLI | `~/.grok/sessions`, `~/.grok/logs` |
 | Goose | `~/.local/share/goose/sessions`, `~/.config/goose/history.txt`, `~/.local/state/goose/history.txt`, `~/.local/state/goose/logs`, and the chat database (`sessions.db`) |
-| Cline / Roo | `~/.cline/data/tasks` |
+| Cline / Roo | `~/.cline/data/sessions`, `~/.cline/data/tasks`, and the `tasks` folders in VS Code's `globalStorage` for `saoudrizwan.claude-dev` and `rooveterinaryinc.roo-cline` |
 | Continue | `~/.continue/sessions`, `logs`, `dev_data`, `input_history.json` |
 | opencode | `~/.local/share/opencode/storage`, and the chat database (`opencode*.db`) |
 | Aider | `~/.aider.chat.history.md` |
