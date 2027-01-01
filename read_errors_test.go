@@ -123,7 +123,7 @@ func TestFixWarnsAndExits2OnReadError(t *testing.T) {
 	missing := filepath.Join(home, "missing.log")
 
 	var out, errOut bytes.Buffer
-	code := runFixTo(home, []string{missing}, false, true, false, strings.NewReader(""), &out, &errOut)
+	code := runFixTo(home, []string{missing}, false, true, false, false, strings.NewReader(""), &out, &errOut)
 	if code != 2 {
 		t.Fatalf("expected exit 2 from fix on unreadable --path, got %d", code)
 	}

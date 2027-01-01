@@ -21,7 +21,7 @@ func TestFixListsKeptFilesInOrder(t *testing.T) {
 	}
 	for range orderRuns {
 		var out, errOut bytes.Buffer
-		runFixTo(home, nil, false, true, false, strings.NewReader(""), &out, &errOut)
+		runFixTo(home, nil, false, true, false, false, strings.NewReader(""), &out, &errOut)
 		var got []string
 		for _, line := range strings.Split(out.String(), "\n") {
 			if rest, ok := strings.CutPrefix(line, "Not redacted: "); ok {

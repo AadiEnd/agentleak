@@ -177,7 +177,7 @@ func TestScanWSLLimit(t *testing.T) {
 	if !strings.Contains(errOut.String(), "reached the limit") {
 		t.Errorf("the reason is missing on stderr: %q", errOut.String())
 	}
-	if code := runFixTo(home, nil, false, true, true, strings.NewReader(""), &out, &errOut); code != 2 {
+	if code := runFixTo(home, nil, false, true, true, false, strings.NewReader(""), &out, &errOut); code != 2 {
 		t.Errorf("fix exit = %d, want 2", code)
 	}
 	res := (&server{home: home}).scan()
